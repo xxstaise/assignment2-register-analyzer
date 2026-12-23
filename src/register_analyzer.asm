@@ -84,6 +84,20 @@ CMAIN:
     mov rax, [rbx + rcx*8 + 16]
     mov [disp_fifth_elem], rax
     nop
+    ; Part 3A: Zero Flag (ZF)
+    mov rax, 25
+    sub rax, 25
+    nop
+    ; Part 3B and 3C: Carry and Sign Flags
+    xor rax, rax
+    mov ax, 3
+    sub ax, 5
+    nop
+    ; Part 3D: Overflow Flag (OF)
+    xor rax, rax
+    mov al, 127
+    add al, 1
+    nop
     pop rbx
     xor rax, rax
     ret
