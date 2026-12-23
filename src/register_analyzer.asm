@@ -6,7 +6,14 @@ section .data
     value_c     dq 500
     byte_data   db 0x3A
     word_data   dw 0x1234
+    numbers     dq 10, 20, 30, 40, 50
 section .bss
+    direct_result       resq 1
+    indirect_result     resq 1
+    based_indexed_res   resq 1
+    disp_second_elem    resq 1
+    disp_third_elem     resq 1
+    disp_fifth_elem     resq 1
 section .text
 global CMAIN
 CMAIN:
@@ -47,6 +54,35 @@ CMAIN:
     mov dh, 0xFF
     mov dx, 0x7788
     mov edx, 0x99AABBCC
+    nop
+    ; Part 2A: Register and Immediate Addressing
+    mov rbx, [value_b]
+    mov rax, rbx
+    mov rcx, 100
+    mov rdx, 0x1234
+    nop
+    ; Direct Memory Addressing
+    mov rax, [numbers]
+    mov [direct_result], rax
+    ; Register Indirect Addressing
+    lea rbx, [numbers]
+    mov rax, [rbx]
+    mov [indirect_result], rax
+    ; Based-Indexed Addressing
+    lea rbx, [numbers]
+    mov rcx, 2
+    mov rax, [rbx + rcx*8]
+    mov [based_indexed_res], rax
+    ; Displacement Addressing
+    mov rax, [rbx + 8]
+    mov [disp_second_elem], rax
+    ; Indexed Addressing with Displacement
+    mov rcx, 1
+    mov rax, [rbx + rcx*8 + 8]
+    mov [disp_third_elem], rax
+    mov rcx, 2
+    mov rax, [rbx + rcx*8 + 16]
+    mov [disp_fifth_elem], rax
     nop
     pop rbx
     xor rax, rax
