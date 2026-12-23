@@ -7,6 +7,8 @@ section .data
     byte_data   db 0x3A
     word_data   dw 0x1234
     numbers     dq 10, 20, 30, 40, 50
+    bit_a       db 0x3C
+    bit_b       db 0x0F
 section .bss
     direct_result       resq 1
     indirect_result     resq 1
@@ -14,6 +16,10 @@ section .bss
     disp_second_elem    resq 1
     disp_third_elem     resq 1
     disp_fifth_elem     resq 1
+    and_result          resb 1
+    or_result           resb 1
+    xor_result          resb 1
+    not_result          resb 1
 section .text
 global CMAIN
 CMAIN:
@@ -97,6 +103,33 @@ CMAIN:
     xor rax, rax
     mov al, 127
     add al, 1
+    nop
+    mov al, 127
+    add al, 1
+    nop
+    ; Part 4A: AND Operation
+    xor rax, rax
+    mov al, [bit_a]
+    and al, [bit_b]
+    mov [and_result], al
+    nop
+    ; Part 4B: OR Operation
+    xor rax, rax
+    mov al, [bit_a]
+    or al, [bit_b]
+    mov [or_result], al
+    nop
+    ; Part 4C: XOR Operation
+    xor rax, rax
+    mov al, [bit_a]
+    xor al, [bit_b]
+    mov [xor_result], al
+    nop
+    ; Part 4D: NOT Operation
+    xor rax, rax
+    mov al, [bit_a]
+    not al
+    mov [not_result], al
     nop
     pop rbx
     xor rax, rax
